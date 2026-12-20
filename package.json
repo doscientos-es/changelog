@@ -1,6 +1,6 @@
 {
   "name": "@doscientos/changelog",
-  "version": "0.1.4",
+  "version": "0.1.5",
   "private": false,
   "description": "CLI sin dependencias para changelogs incrementales desde Git y exportacion JSON",
   "keywords": [
