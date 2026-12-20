@@ -3,23 +3,22 @@
   "version": "0.1.4",
   "private": false,
   "description": "CLI sin dependencias para changelogs incrementales desde Git y exportacion JSON",
-  "license": "Apache-2.0",
+  "keywords": [
+    "changelog",
+    "git",
+    "product",
+    "release-notes"
+  ],
+  "homepage": "https://github.com/doscientos-es/changelog#readme",
+  "bugs": {
+    "url": "https://github.com/doscientos-es/changelog/issues"
+  },
+  "license": "SEE LICENSE IN LICENSE",
   "author": "Doscientos <dev@doscientos.es>",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/doscientos-es/changelog.git"
   },
-  "homepage": "https://github.com/doscientos-es/changelog#readme",
-  "bugs": {
-    "url": "https://github.com/doscientos-es/changelog/issues"
-  },
-  "keywords": [
-    "changelog",
-    "git",
-    "release-notes",
-    "product"
-  ],
-  "type": "module",
   "bin": {
     "changelog": "bin/changelog.mjs"
   },
@@ -28,6 +27,7 @@
     "README.md",
     "LICENSE"
   ],
+  "type": "module",
   "publishConfig": {
     "access": "public"
   },
