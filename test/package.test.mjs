@@ -7,10 +7,11 @@ import { test } from 'node:test'
 import { fileURLToPath } from 'node:url'
 
 const packageRoot = fileURLToPath(new URL('..', import.meta.url))
-const runNpm = (args, options) => spawnSync('npm', args, {
-  ...options,
-  shell: process.platform === 'win32',
-})
+const runNpm = (args, options) =>
+  spawnSync('npm', args, {
+    ...options,
+    shell: process.platform === 'win32',
+  })
 
 test('el tarball contiene solo los archivos públicos esperados y se instala sin dependencias', (t) => {
   const temp = mkdtempSync(join(tmpdir(), 'changelog-package-'))
@@ -30,7 +31,6 @@ test('el tarball contiene solo los archivos públicos esperados y se instala sin
     ['LICENSE', 'README.md', 'bin/changelog.mjs', 'package.json'].sort(),
   )
   assert.equal(archive.name, '@doscientos/changelog')
-  assert.match(readFileSync(join(packageRoot, 'LICENSE'), 'utf8'), /Apache License/)
 
   const project = join(temp, 'project')
   mkdirSync(project)
@@ -42,11 +42,20 @@ test('el tarball contiene solo los archivos públicos esperados y se instala sin
   execFileSync('git', ['commit', '-qm', 'base'], { cwd: project })
 
   const tarball = join(temp, archive.filename)
-  const install = runNpm(['install', '--offline', '--ignore-scripts', '--no-save', '--package-lock=false', tarball], {
-    cwd: project,
-    encoding: 'utf8',
-  })
+  const install = runNpm(
+    ['install', '--offline', '--ignore-scripts', '--no-save', '--package-lock=false', tarball],
+    {
+      cwd: project,
+      encoding: 'utf8',
+    },
+  )
   assert.equal(install.status, 0, install.stderr)
+  const installedPackage = join(project, 'node_modules', '@doscientos', 'changelog')
+  const manifest = JSON.parse(readFileSync(join(installedPackage, 'package.json'), 'utf8'))
+  assert.equal(manifest.license, 'SEE LICENSE IN LICENSE')
+  const license = readFileSync(join(installedPackage, 'LICENSE'), 'utf8')
+  assert.match(license, /Doscientos\. All rights reserved\./)
+  assert.match(license, /prior written permission from Doscientos/)
   const cli = join(project, 'node_modules', '@doscientos', 'changelog', 'bin', 'changelog.mjs')
   const base = execFileSync('git', ['rev-parse', 'HEAD'], { cwd: project, encoding: 'utf8' }).trim()
   const init = spawnSync(process.execPath, [cli, 'init', base], { cwd: project, encoding: 'utf8' })

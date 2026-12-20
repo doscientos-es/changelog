@@ -38,7 +38,6 @@ changelog generate src/data/changelog.json --md CHANGELOG.md --check   # CI
 
 El flujo incremental con `CHANGELOG.md` curado a mano (abajo) sigue disponible.
 
-
 ## Instalar
 
 Instala el CLI compartido como dependencia de desarrollo:
@@ -93,9 +92,7 @@ El frontend importa ese JSON; no necesita analizar Markdown en producción.
 
 ```json
 {
-  "sections": [
-    { "title": "Mejoras", "items": ["Descripción útil para quien usa el producto."] }
-  ]
+  "sections": [{ "title": "Mejoras", "items": ["Descripción útil para quien usa el producto."] }]
 }
 ```
 
@@ -125,3 +122,9 @@ Ejecuta `pnpm run release:check` antes de publicar. La comprobación prueba el
 CLI y el contenido del paquete generado. Las versiones se publican desde GitHub
 Actions con `doscientos-es/actions/npm-auto-release` y npm Trusted Publishing
 después de la primera publicación autorizada del paquete.
+
+## Licencia
+
+[Software propietario](./LICENSE). Que el código sea público no concede permiso
+para usarlo. Solicita autorización previa por escrito a [dev@doscientos.es](mailto:dev@doscientos.es).
+Las versiones ya distribuidas bajo Apache 2.0 conservan esa licencia.
